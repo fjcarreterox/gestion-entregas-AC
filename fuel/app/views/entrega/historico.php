@@ -14,6 +14,7 @@
         <li><a href="../entrega/historico/2022">Campaña 2022</a></li>
         <li><a href="../entrega/historico/2023">Campaña 2023</a></li>
         <li><a href="../entrega/historico/2024">Campaña 2024</a></li>
+        <li><a href="../entrega/historico/2025">Campaña 2025</a></li>
     </ul>
 <?php
 }

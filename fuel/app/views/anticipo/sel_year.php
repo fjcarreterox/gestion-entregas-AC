@@ -11,5 +11,6 @@
     <li><a href="../list_prov/<?php echo $idprov;?>/2022">Campaña 2022</a></li>
     <li><a href="../list_prov/<?php echo $idprov;?>/2023">Campaña 2023</a></li>
     <li><a href="../list_prov/<?php echo $idprov;?>/2024">Campaña 2024</a></li>
-    <li><strong><a href="../list_prov/<?php echo $idprov;?>/2025">Campaña 2025</a></strong></li>
+    <li><a href="../list_prov/<?php echo $idprov;?>/2025">Campaña 2025</a></li>
+    <li><strong><a href="../list_prov/<?php echo $idprov;?>/2026">Campaña 2026</a></strong></li>
 </ul>
