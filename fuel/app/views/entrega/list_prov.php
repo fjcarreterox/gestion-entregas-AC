@@ -74,13 +74,13 @@ foreach ($entregas as $item):?>
                     else if($item->tam > 100) $rep_g["B"] += $item->total;
             }
             else if($item->variedad==3){
-                if(($item->fecha >= "2024-01-01") && ($item->fecha <= "2024-10-13")) $rango_molino["R1"] += $item->total;
-                if(($item->fecha >= "2024-10-14") && ($item->fecha <= "2024-10-20")) $rango_molino["R2"] += $item->total;
-                if(($item->fecha >= "2024-10-21") && ($item->fecha <= "2024-10-27")) $rango_molino["R3"] += $item->total;
-                if(($item->fecha >= "2024-10-28") && ($item->fecha <= "2024-11-03")) $rango_molino["R4"] += $item->total;
-                if(($item->fecha >= "2024-11-04") && ($item->fecha <= "2024-11-10")) $rango_molino["R5"] += $item->total;
-                if(($item->fecha >= "2024-11-11") && ($item->fecha <= "2024-11-17")) $rango_molino["R6"] += $item->total;
-                if(($item->fecha >= "2024-11-18") && ($item->fecha <= "2024-11-24")) $rango_molino["R7"] += $item->total;
+                if(($item->fecha >= "2026-10-24") && ($item->fecha <= "2026-11-15")) $rango_molino["R1"] += $item->total;
+                if(($item->fecha >= "2026-11-16") && ($item->fecha <= "2026-11-22")) $rango_molino["R2"] += $item->total;
+                if(($item->fecha >= "2026-11-23") && ($item->fecha <= "2026-11-29")) $rango_molino["R3"] += $item->total;
+                if(($item->fecha >= "2026-11-30") && ($item->fecha <= "2026-12-06")) $rango_molino["R4"] += $item->total;
+                if(($item->fecha >= "2026-12-07") && ($item->fecha <= "2026-12-31")) $rango_molino["R5"] += $item->total;
+                //if(($item->fecha >= "2024-11-11") && ($item->fecha <= "2024-11-17")) $rango_molino["R6"] += $item->total;
+                //if(($item->fecha >= "2024-11-18") && ($item->fecha <= "2024-11-24")) $rango_molino["R7"] += $item->total;
             }
                 ?></td>
 			<td><strong><?php echo $item->total;
@@ -157,14 +157,11 @@ endforeach;
     <thead>
     <h4><b>Tipo Molino</b></h4>
     <tr>
-        <th>Inicio campaña - 13/10</th>
-        <th>14/10 - 20/10</th>
-        <th>21/10 - 27/10</th>
-        <th>28/10 - 3/11</th>
-        <th>4/11 - 10/11</th>
-        <th>11/11 - 17/11</th>
-        <th>18/11 - 24/11</th>
-    </tr>
+        <th>24/10 - 15/11</th>
+        <th>16/11 - 22/11</th>
+        <th>23/11 - 29/11</th>
+        <th>30/11 - 06/12</th>
+        <th>07/12 - FIN CAMPAÑA</th>
     </thead>
     <tbody>
     <tr>
