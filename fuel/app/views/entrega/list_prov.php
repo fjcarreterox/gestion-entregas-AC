@@ -32,13 +32,25 @@ else{*/
 $total_variedades = array();
 $total_kg_tam = array();
 $total_tam = array();
-$rep_m = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0,"F"=>0,"G"=>0/*,"H"=>0,"I"=>0,"J"=>0*/);
-$rep_g = array("O"=>0,"A"=>0,"B"=>0/*,"C"=>0,"D"=>0,"E"=>0*/);
-$rango_molino = array("R1"=>0,"R2"=>0,"R3"=>0,"R4"=>0,"R5"=>0,"R6"=>0,"R7"=>0);
+$rango_fecha_array=array("14/09 - 23/09","24/09 - 27/09","28/09 - Final");
+$num_rangos_fecha=3; //variable
+//$rep_m = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0,"F"=>0,"G"=>0,"H"=>0/*,"I"=>0,"J"=>0*/);
+$rep_m[0] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0);
+$rep_m[1] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0);
+$rep_m[2] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0);
+//$rep_g = array("O"=>0,"A"=>0,"B"=>0,"C"=>0,"D"=>0,"E"=>0,"F"=>0,"G"=>0,"H"=>0);
+$rep_g[0] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0);
+$rep_g[1] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0);
+$rep_g[2] = array("O"=>0,"A"=>0,"B"=>0,"C"=>0);
+$rango_molino = array("R1"=>0,"R2"=>0,"R3"=>0,"R4"=>0,"R5"=>0/*,"R6"=>0,"R7"=>0*/);
 
 foreach ($entregas as $item):?>
     <tr>
-			<td><?php echo date_conv($item->fecha); ?></td>
+			<td><?php echo date_conv($item->fecha);
+                //determinar rango de fecha. Default 0.
+                if(($item->fecha >= "2026-09-14") && ($item->fecha <= "2026-09-23")) $rango_fecha=0;
+                if(($item->fecha >= "2026-09-24") && ($item->fecha <= "2026-09-27")) $rango_fecha=1;
+                if(($item->fecha >= "2026-09-28") && ($item->fecha <= "2026-12-31")) $rango_fecha=2;?></td>
             <td><?php echo Model_Albaran::find($item->albaran)->get('idalbaran'); ?></td>
 			<td><?php echo Model_Variedad::find($item->variedad)->get('nombre');?></td>
             <td class="gris"><?php echo $item->tam;
@@ -52,26 +64,26 @@ foreach ($entregas as $item):?>
             }
 
             if($item->variedad==1){
-                    if($item->tam == 0) $rep_m["O"] += $item->total;
-                    if(($item->tam > 0) && ($item->tam <= 220)) $rep_m["A"] += $item->total;
-                    if(($item->tam > 220) && ($item->tam <= 240)) $rep_m["B"] += $item->total;
-                    if(($item->tam > 240) && ($item->tam <= 260)) $rep_m["C"] += $item->total;
-                    if(($item->tam > 260) && ($item->tam <= 280)) $rep_m["D"] += $item->total;
-                    if(($item->tam > 280) && ($item->tam <= 300)) $rep_m["E"] += $item->total;
-                    if(($item->tam > 300) && ($item->tam <= 320)) $rep_m["F"] += $item->total;
-                    /*if(($item->tam > 280) && ($item->tam <= 290)) $rep_m["F"] += $item->total;
-                    if(($item->tam > 290) && ($item->tam <= 300)) $rep_m["G"] += $item->total;
-                    if(($item->tam > 300) && ($item->tam <= 320)) $rep_m["H"] += $item->total;
-                    if(($item->tam > 320) && ($item->tam <= 340)) $rep_m["I"] += $item->total;*/
-                    else if($item->tam > 320) $rep_m["G"] += $item->total;
+                if($item->tam == 0) $rep_m[$rango_fecha]["O"] += $item->total;
+                if(($item->tam > 0) && ($item->tam <= 260)) $rep_m[$rango_fecha]["A"] += $item->total;
+                if(($item->tam > 260) && ($item->tam <= 280)) $rep_m[$rango_fecha]["B"] += $item->total;
+                if(($item->tam > 280) && ($item->tam <= 300)) $rep_m[$rango_fecha]["C"] += $item->total;
+                if(($item->tam > 300) && ($item->tam <= 320)) $rep_m[$rango_fecha]["D"] += $item->total;
+                /*if(($item->tam > 320) && ($item->tam <= 300)) $rep_m["E"] += $item->total;
+                if(($item->tam > 300) && ($item->tam <= 320)) $rep_m["F"] += $item->total;
+                if(($item->tam > 320) && ($item->tam <= 340)) $rep_m["G"] += $item->total;*/
+                else if($item->tam > 320) $rep_m[$rango_fecha]["E"] += $item->total;
             }
             else if($item->variedad==2){
-                    if($item->tam == 0) $rep_g["O"] += $item->total;
-                    if(($item->tam > 0) && ($item->tam <= 100)) $rep_g["A"] += $item->total;
-                    /*if(($item->tam > 100) && ($item->tam <= 90)) $rep_g["B"] += $item->total;
-                    if(($item->tam > 90) && ($item->tam <= 110)) $rep_g["C"] += $item->total;
-                    if(($item->tam > 110) && ($item->tam <= 130)) $rep_g["D"] += $item->total;*/
-                    else if($item->tam > 100) $rep_g["B"] += $item->total;
+                if($item->tam == 0) $rep_g[$rango_fecha]["O"] += $item->total;
+                if(($item->tam > 0) && ($item->tam <= 100)) $rep_g[$rango_fecha]["A"] += $item->total;
+                /*if(($item->tam > 70) && ($item->tam <= 80)) $rep_g["B"] += $item->total;
+                if(($item->tam > 80) && ($item->tam <= 90)) $rep_g["C"] += $item->total;
+                if(($item->tam > 90) && ($item->tam <= 100)) $rep_g["D"] += $item->total;*/
+                if(($item->tam > 100) && ($item->tam <= 120)) $rep_g[$rango_fecha]["B"] += $item->total;
+                //if(($item->tam > 110) && ($item->tam <= 120)) $rep_g["F"] += $item->total;
+                //if(($item->tam > 120) && ($item->tam <= 130)) $rep_g["G"] += $item->total;
+                else if($item->tam > 120) $rep_g[$rango_fecha]["C"] += $item->total;
             }
             else if($item->variedad==3){
                 if(($item->fecha >= "2026-10-24") && ($item->fecha <= "2026-11-15")) $rango_molino["R1"] += $item->total;
@@ -110,10 +122,9 @@ foreach ($entregas as $item):?>
     <thead>
     <h4><b>Tipo Manzanilla</b></h4>
     <tr>
+        <th>Rango Fecha</th>
         <th>0</th>
-        <th>< 220</th>
-        <th>221-240</th>
-        <th>241-260</th>
+        <th>< 260</th>
         <th>261-280</th>
         <th>281-300</th>
         <th>301-320</th>
@@ -121,12 +132,14 @@ foreach ($entregas as $item):?>
     </tr>
     </thead>
     <tbody>
+        <?php foreach ($rep_m as $rf=>$m):{ ?>
         <tr>
-<?php foreach ($rep_m as $rango=>$v):{
-            echo "<td>".$v."</td>";
-}
-endforeach;
-?>
+            <td><?php echo $rango_fecha_array[$rf];?></td>
+                <?php foreach ($m as $rango=>$v):{
+                     echo "<td>".$v."</td>";
+                }endforeach;
+        }endforeach;
+        ?>
         </tr>
     </tbody>
 </table>
@@ -136,17 +149,21 @@ endforeach;
         <thead>
         <h4><b>Tipo Gordal</b></h4>
         <tr>
+            <th>Rango Fecha</th>
             <th>0</th>
             <th>< 100</th>
-            <th>101 - N</th>
+            <th>101 - 120</th>
+            <th>121 - N</th>
         </tr>
         </thead>
         <tbody>
+        <?php foreach ($rep_g as $rf=>$g):{ ?>
         <tr>
-            <?php foreach ($rep_g as $rango=>$v):{
-                echo "<td>".$v."</td>";
-            }
-            endforeach;
+            <td><?php echo $rango_fecha_array[$rf];?></td>
+                <?php foreach ($g as $rg=>$v):{
+                    echo "<td>".$v."</td>";
+                }endforeach;
+            }endforeach;
             ?>
         </tr>
         </tbody>
